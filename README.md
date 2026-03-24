@@ -1,4 +1,4 @@
-# Real Estate CRUD API (ASP.NET Core & Dapper)
+`# Real Estate CRUD API (ASP.NET Core & Dapper)
 
 A high-performance asynchronous Web API built with **.NET 9**, **Dapper (Micro-ORM)**, and **PostgreSQL**. This project demonstrates the **Repository Pattern** and handles **One-to-Many** database relationships (Properties & Maintenance Logs).
 
@@ -39,3 +39,13 @@ CREATE TABLE maintenance_logs (
     cost DECIMAL(10, 2),
     property_id INT REFERENCES properties(id) ON DELETE CASCADE
 );
+
+##📋 Dependencies & PackagesThis project leverages the following NuGet packages to handle data access, database connectivity, and API documentation:PackageVersionPurposeNpgsql10.0.xThe open-source ADO.NET data provider for PostgreSQL.Dapper2.1.xA high-performance Micro-ORM used for mapping SQL queries to C# objects.Swashbuckle.AspNetCore7.2.0Swagger tools for documenting APIs built on ASP.NET Core.Microsoft.AspNetCore.OpenApi9.0.xProvides built-in support for OpenAPI (Swagger) in .NET 9.🔗 Project Resources & LinksSource Code: https://github.com/Muhash123/RealEstateApiFramework Documentation: ASP.NET Core DocsDatabase Engine: PostgreSQL Official SiteORM Documentation: Dapper Tutorial🛠 How to Install DependenciesIf you are setting this up on a new Linux environment, you can install all required dependencies by running the following commands in your terminal:Bash# Add PostgreSQL Driver
+dotnet add package Npgsql
+
+# Add Dapper Micro-ORM
+dotnet add package Dapper
+
+# Add Swagger UI Support
+dotnet add package Swashbuckle.AspNetCore --version 7.2.0
+🏗 Architecture OverviewThe project follows a decoupled architecture to ensure the API layer is not tightly bound to the database logic.Controller Layer: Handles HTTP requests and returns JSON.Repository Layer: Contains all Dapper SQL queries.Data Layer: Manages the Npgsql connection factory.Model Layer: Defines the structure of Properties and Logs.
